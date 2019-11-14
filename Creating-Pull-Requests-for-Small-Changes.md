@@ -1,4 +1,4 @@
-When you finish developing a major feature and want to merge it into the IRIS mainline, it is fairly straightforward. In that case, you can simply push your branch to your fork, then use the GitHub web interface to create a pull request to merge your `feature` branch into the mnit-rtmc/iris/master branch.
+When you finish developing a major feature and want to merge it into the IRIS mainline, it is fairly straightforward. In that case, you can simply push your branch to your fork, then use the GitHub web interface to create a pull request to merge your feature branch into the mnit-rtmc/iris/master branch.
 
 But what if you make a small change (say a bug fix) that you want to merge as soon as possible? If you try to create a pull request with the branch you are working on, it will end up containing *all* the commits you have made, which you may not be ready for.
 
