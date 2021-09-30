@@ -24,7 +24,8 @@ cd render_list_geo.pl
 
 You can call this script with latitude and longitude parameters. For example, this will generate tiles for zoom level 11 for the area around Lincoln, NE:
 
-40.690743, -96.836396  ->  40.941440, -96.498908
-
 ```
 ./render_list_geo.pl -n 1 -z 11 -Z 11 -x -96.836396 -X -96.498908 -y 40.690743 -Y 40.941440 -m ajt
+```
+
+TODO - need to add steps to generate PNG tiles for placing on another server.
