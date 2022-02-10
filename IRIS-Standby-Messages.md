@@ -1,10 +1,8 @@
-# IRIS Standby Messages
-
 IRIS provides a feature that allows deploying "standby" messages to signs. These are messages with a low priority that display on a sign, while still leaving the sign in IRIS' list of available signs, making it easy for users to deploy it for another purpose. A common use for this is deploying a public service announcement or similar generic message for display under normal circumstances, while leaving the sign "available" should an incident or other need occur.
 
 This feature is controlled via an [IRIS action tag](https://mnit-rtmc.github.io/iris/action_plans.html#dms-actions), though unlike other action tags an action plan is not required for the standby feature to go into effect.
 
-## Using the Stanby Message Feature
+# Using the Stanby Message Feature
 
 A standby message can be created using IRIS' Graphical DMS Message Editor. The editor provides a simple check box that can be use to add or remove the `[standby]` action tag, transforming a message into a standby or normal message, respectively.
 
