@@ -22,6 +22,6 @@ To create a new standby message, or to turn an existing message into a standby m
 
 Signs deployed with standby messages will appear in the "Available" group in the DMS tab of IRIS. If you deploy a different message to the sign, it will overwrite the standby message. If you wish to remove a standby message from a sign, you may simply blank the sign.
 
-# Using a Standby Message as a Semi-permanent Default Message
+# Using a Standby Message as a Default Sign Message
 
 If you want a standby message to automatically be restored to a sign after a higher priority message is removed, you can set up a standby-priority (very low priority) action plan with a standby quick-message.  While that action plan is running, the standby quick-message will be redeployed to the sign a little while after a higher priority message is removed.
