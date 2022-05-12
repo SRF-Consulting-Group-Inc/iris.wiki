@@ -11,7 +11,7 @@ NDOT tech support installed an updated driver for the Relatek network interface 
 
 # Users Are Able to Launch Client, but Can't Log In to IRIS
 ## Description
-Users are able to launch the client either through the launch page or the desktop icon.  However, attempts to log in time out.  Subsequently, if the user connect to a VPN session **_even while on the local NDOT network_** the login works as expected.
+Users are able to launch the client either through the launch page or the desktop icon.  However, attempts to log in time out.  Subsequently, if the user connects to a VPN session **_even while on the local NDOT network_** the login works as expected.
 ## Diagnosis
 No changes are made to IRIS, so user permissions remain the same in all cases.  Attempts to connect using other network connections for the same user succeed - for example using a cellular hotspot and connecting via an Internet connection to IRIS succeed. It appears that firewall policies on the local network are different from those on a VPN connection.  As a result port 80 is accessible, but 1037 is blocked for some users on local machines.
 ## Resolution
