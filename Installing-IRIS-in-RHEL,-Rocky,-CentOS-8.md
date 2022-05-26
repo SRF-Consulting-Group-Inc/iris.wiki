@@ -34,9 +34,9 @@ sudo systemctl enable postgresql-14.service
 sudo systemctl start postgresql-14.service
 ```
 
-Finally, install the latest version of PostGIS (3.2 in this case) for the version of PostgreSQL you installed:
+Finally, install the latest version of PostGIS (3.2 in this case) for the version of PostgreSQL you installed. You will also need the utils package, so install that too.
 ```
-sudo dnf install postgis32_14
+sudo dnf install postgis32_14 postgis32_14-utils
 ```
 
 # Installing osm2pgsql
@@ -80,6 +80,38 @@ Finally, install with:
 sudo make install
 ```
 
+# Installing IRIS
+You can now install IRIS on the server, however because of the "missing" dependency, dnf will complain and not let you do it. To get around this, you will have to use the lower-level rpm tool. rpm will not install other dependencies though, so you will need to install those with dnf manually.
 
-# TODO
-Notes on installing IRIS in RHEL/Rocky Linux/CentOS 8, which is missing a package for osm2pgsql, requiring it to be built from source.
+Install the remaining dependencies:
+```
+sudo dnf install java-1.8.0-openjdk nginx postgresql-jdbc
+```
+
+Run `sudo rpm -ivh iris-5.32.8-2.noarch.rpm` to check that all dependencies besides osm2pgsql are installed. If it is, then add the `--nodeps` flag to actually install IRIS:
+```
+sudo rpm -ivh --nodeps iris-5.32.8-2.noarch.rpm
+```
+
+Initialize the IRIS server:
+```
+sudo iris_ctl init
+```
+
+You can now start IRIS with systemd:
+```
+sudo systemctl start iris.service
+```
+
+## Updating IRIS
+Updating IRIS is similar to installing and must be done with rpm. Dependencies aside from osm2pgsql should update automatically with the usual `dnf update` command. Updating osm2pgsql will require rebuilding new releases from source.
+
+To update IRIS, use the same rpm command, replacing the -i flag with -U:
+```
+sudo rpm -Uvh --nodeps iris-<version>.noarch.rpm
+```
+
+And update with iris_ctl:
+```
+sudo iris_ctl update
+```
