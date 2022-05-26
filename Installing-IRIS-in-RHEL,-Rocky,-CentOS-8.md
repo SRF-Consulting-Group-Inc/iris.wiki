@@ -88,7 +88,7 @@ Install the remaining dependencies:
 sudo dnf install java-1.8.0-openjdk nginx postgresql-jdbc
 ```
 
-Run `sudo rpm -ivh iris-5.32.8-2.noarch.rpm` to check that all dependencies besides osm2pgsql are installed. If it is, then add the `--nodeps` flag to actually install IRIS:
+Run `sudo rpm -ivh iris-5.32.8-2.noarch.rpm` to check that all dependencies besides osm2pgsql are installed. If they aren't rpm will complain about them. If osm2pgsql is the only one it complains about, then add the `--nodeps` flag to actually install IRIS:
 ```
 sudo rpm -ivh --nodeps iris-5.32.8-2.noarch.rpm
 ```
