@@ -39,6 +39,46 @@ Finally, install the latest version of PostGIS (3.2 in this case) for the versio
 sudo dnf install postgis32_14
 ```
 
+# Installing osm2pgsql
+[osm2pgsql](https://osm2pgsql.org/doc/install.html) will have to be installed from source. It is recommended to use the most recent release version, rather than the active version from GitHub, which may not be stable. The latest release version can be found [on the GitHub project page](https://github.com/openstreetmap/osm2pgsql/releases/latest), along with [detailed build instructions](https://github.com/openstreetmap/osm2pgsql#building)
+
+Download the latest release (1.6.0 as of time of writing) right to the server:
+```
+wget -O osm2pgsql-1.6.0.tar.gz https://github.com/openstreetmap/osm2pgsql/archive/refs/tags/1.6.0.tar.gz
+```
+
+Unpack the archive and enter the project directory:
+```
+tar zxf osm2pgsql-1.6.0.tar.gz
+cd osm2pgsql-1.6.0/
+```
+
+Install dependencies:
+```
+sudo dnf install cmake make gcc-c++ boost-devel expat-devel zlib-devel bzip2-devel postgresql14-devel proj-devel lua-devel pandoc
+```
+
+Use CMake to build the Makefiles in a new directory:
+```
+mkdir build
+cd build
+cmake ..
+```
+
+Build with make:
+```
+make -j $(nproc)
+```
+
+The man page can be built with:
+```
+make man
+```
+
+Finally, install with:
+```
+sudo make install
+```
 
 
 # TODO
