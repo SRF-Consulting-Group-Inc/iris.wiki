@@ -103,6 +103,13 @@ You can now start IRIS with systemd:
 sudo systemctl start iris.service
 ```
 
+## Editing Firewall Rules for Nginx
+RHEL/Rocky/CentOS 8 will block HTTP by default. To allow HTTP traffic to let users access the IRIS download page, run following commands:
+```
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --reload
+```
+
 ## Updating IRIS
 Updating IRIS is similar to installing and must be done with rpm. Dependencies aside from osm2pgsql should update automatically with the usual `dnf update` command. Updating osm2pgsql will require rebuilding new releases from source.
 
