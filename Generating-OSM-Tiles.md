@@ -129,6 +129,8 @@ Then convert the carto project into the Mapnik format:
 carto project.mml > mapnik.xml
 ```
 
+Note that if you want to change the database connection parameters for your system (e.g., to run on a different server or use a different database name, etc.), you will need to change the parameters in `project.mml` _before_ running the above command. For information on the parameters to change, see the [MML file structure documentation](https://cartocss.readthedocs.io/en/latest/mml.html#datasource).
+
 ## Loading Data
 Now, we will download some data from [Geofabrik](https://download.geofabrik.de), which is a good repository of up to date OSM data. Download whatever dataset makes sense for your application. We will use the entire US here, though note that this may be a little large and a smaller area (e.g., a single state) is recommended if you are just testing. We will put the data in a separate `data` folder in the home directory.
 
@@ -162,7 +164,93 @@ Once the process is running, you can detach from the session by typing `Crtl+A` 
 screen -x osm
 ```
 
-TODO indexes, etc.
+Depending on the size of the data you downloaded, this may take several hours. Loading the entire US, for example, took about 5 hours when I tested it (allocating 10 GB of RAM and using 4 processes).
+
+### Loading Multiple Areas
+
+To render larger areas, you may choose to load data from multiple areas into your database (e.g., multiple states or countries) rather than picking a broader region (e.g., an entire country or continent). This is generally fine, however there is an additional step if you'd like to do this (in addition to downloading the extra files). 
+
+The osm2pgsql tool's `--append` mode does not perform very well on large datasets, because if runs a bunch of update checks for each updated node that comes in (see [this question] for more info). Instead, you are better off combining the two files, then loading the combined file in one go. One way to do this is using `osmium`, which you can install on Ubuntu with:
+
+```
+sudo apt install osmium-tool
+```
+
+You can then merge the files with (replacing with your filenames as needed):
+
+```
+osmium merge area1.osm.pbf area2.osm.pbf -o area1and2.osm.pbf
+```
+
+Note that you can combine as many files as you want with this, just add the filenames before the `-o <output_file>` argument.
+
+## Other Setup/Downloads
+
+Some indexes need to be created manually:
+
+```
+cd ~/src/openstreetmap-carto/
+sudo -u _renderd psql -d gis -f indexes.sql
+```
+
+You also need to download some shapefiles for some additional miscellaneous things:
+
+```
+cd ~/src/openstreetmap-carto/
+mkdir data
+sudo chown _renderd data
+sudo -u _renderd scripts/get-external-data.py
+```
+
+And finally, fonts:
+
+```
+cd ~/src/openstreetmap-carto/
+scripts/get-fonts.sh
+```
+
+Note that I think you need to actually install these files somewhere too, but I'm not entirely sure. I think the most logical place would be `/usr/share/fonts/truetype/noto`, but again I'm not sure. It also looks like most of them are also there already. I think it also only matters for non-latin characters.
+
+## Configuring Webserver
+
+Renderd requires a little extra configuration. On Ubuntu 22.04, the configuration file is in `/etc/renderd.conf`. Start editing the file with:
+
+```
+sudo nano /etc/renderd.conf
+```
+
+(or another suitable text editor). Add a section like this at the end:
+
+```
+[osm]
+URI=/hot/
+XML=/opt/osm/src/openstreetmap-carto/mapnik.xml
+HOST=localhost
+TILESIZE=256
+MAXZOOM=20
+```
+
+You may also wish to configure renderd to show debug messages. Edit the systemd service file with:
+
+```
+sudo nano /usr/lib/systemd/system/renderd.service
+```
+
+(or another suitable text editor) and add:
+
+```
+Environment=G_MESSAGES_DEBUG=all
+```
+
+after the `[Service]` line. Then reload and restart the service with:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl restart renderd
+sudo systemctl restart apache2
+```
+
+You can now test that it works by opening a web browser and pointing it to `http://<your-ip-address>/0/0/0.png` (substituting your server's IP address or domain name). You can also try out the sample leaflet map in the "Viewing Tiles" section of the [Switch2OSM guide](https://switch2osm.org/serving-tiles/manually-building-a-tile-server-ubuntu-22-04-lts/) (note that the sample map will initially be centered on Azerbaijan as the guide used for its example).
 
 # Pre-rendering Tiles
 Once you have completed this process, your server should render tiles when it receives requests from clients. Because tiles can take a long time to generate, you probably want to pre-render a number of tiles, particularly at low zoom levels. (These instructions were taken from [here](https://wiki.openstreetmap.org/wiki/User:SomeoneElse/Ubuntu_1804_tileserver_load#Force_Rendering_Tiles).)
@@ -170,10 +258,12 @@ Once you have completed this process, your server should render tiles when it re
 To do this, mod_tile provides the "render_list" command that can be used to request renderings of specific tiles. For instance:
 
 ```
- render_list -n 1 -s /var/run/renderd/renderd.sock -z 0 -Z 10 -m ajt -a
+render_list -n 1 -s /var/run/renderd/renderd.sock -z 0 -Z 7 -m osm -a
 ```
 
-will use one thread to render all tiles from zoom level 0 to zoom level 10 in the "ajt" named map style defined in renderd.conf. You can add the `-f` parameter to force re-rendering of tiles that already exist. This command can take a while, so it is recommended to use something like GNU Screen so you can disconnect from the session while it is running.
+will use one thread to render all tiles from zoom level 0 to zoom level 10 in the "osm" named map style defined in renderd.conf. You can add the `-f` parameter to force re-rendering of tiles that already exist. This command can take a while, so it is recommended to use a screen session like in [Loading Data](loading-data) so you can disconnect from the session while it is running.
+
+TODO left off here...
 
 If you want to pre-render tiles in a particular area, you can download another script to do this (assuming it remains available):
 
