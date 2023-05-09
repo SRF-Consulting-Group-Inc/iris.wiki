@@ -285,13 +285,15 @@ Tiles will be rendered in the .meta format, which works for web applications, ho
 First, clone the repository:
 
 ```
+cd ~/src
 git clone https://github.com/geofabrik/meta2tile
+cd meta2tile
 ```
 
-Then, install the dependencies libzip and libgd (note that there may be additional dependencies required, but they should be installed if you followed the Switch2OSM guide). If you are on Ubuntu, this command will do it:
+Then, install some dependencies. If you are on Ubuntu, this command will do it:
 
 ```
-sudo apt-get install libzip-dev libgd-dev
+sudo apt-get install libzip-dev libgd-dev libsqlite3-dev libgdal-dev
 ```
 
 Finally, build the program:
@@ -303,7 +305,7 @@ make
 Now you can run meta2tile to create PNG files. For instance, if you used the `ajt` map name as suggested by the Switch2OSM guide, you can use this command:
 
 ```
-./meta2tile /var/lib/mod_tile/ajt/ /var/www/html/tiles
+./meta2tile /var/cache/renderd/tiles/osm/ /var/www/html/tiles
 ```
 
 This command will put the PNG tiles on the server so they can be accessed at http://<server_ip>/tiles. If you want to host the tiles on your IRIS server, all you need to do is copy them to that server and place them in your webroot directory (likely also `/var/www/html`). In either case, once the tiles are in place, make sure you set the correct URL for the `map.tile.url` property of your iris-client.properties file.
