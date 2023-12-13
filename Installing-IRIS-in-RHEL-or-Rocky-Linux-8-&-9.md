@@ -100,14 +100,14 @@ sudo make install
 # Installing IRIS
 You can now install IRIS on the server, however because of the "missing" dependency, dnf will complain and not let you do it. To get around this, you will have to use the lower-level rpm tool. rpm will not install other dependencies though, so you will need to install those with dnf manually.
 
-Install the remaining dependencies:
+Install the remaining dependencies (note that Java 11, and maybe other versions, should also work on the server side):
 ```
 sudo dnf install java-1.8.0-openjdk nginx postgresql-jdbc
 ```
 
-Run `sudo rpm -ivh iris-5.48.0-1.noarch.rpm` to check that all dependencies besides osm2pgsql are installed. If they aren't rpm will complain about them. If osm2pgsql is the only one it complains about, then add the `--nodeps` flag to actually install IRIS:
+Run `sudo rpm -ivh iris-5.49.0-1.noarch.rpm` to check that all dependencies besides osm2pgsql are installed. If they aren't rpm will complain about them. If osm2pgsql is the only one it complains about, then add the `--nodeps` flag to actually install IRIS:
 ```
-sudo rpm -ivh --nodeps iris-5.48.0-1.noarch.rpm
+sudo rpm -ivh --nodeps iris-5.49.0-1.noarch.rpm
 ```
 
 Initialize the IRIS server:
@@ -126,8 +126,6 @@ RHEL/Rocky will block HTTP by default. To allow HTTP traffic to let users access
 sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 ```
-
-You may also need to let in TCP 1037 (SONAR), I don't remember.
 
 ## Updating IRIS
 Updating IRIS is similar to installing and must be done with rpm. Dependencies aside from osm2pgsql should update automatically with the usual `dnf update` command. Updating osm2pgsql will require rebuilding new releases from source.
