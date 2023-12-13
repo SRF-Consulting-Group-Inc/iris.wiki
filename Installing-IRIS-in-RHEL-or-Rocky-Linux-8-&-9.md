@@ -18,7 +18,7 @@ sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-
 
 Enable the EPEL and PowerTools repositories:
 ```
-# For all (I think) - may need to run after the other commands, BTW
+# For all
 sudo dnf install dnf-plugins-core
 
 # RHEL 8
@@ -30,7 +30,7 @@ sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rp
 sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 
 # Rocky 8/9
-sudo dnf config-manager --set-enabled powertools
+sudo dnf config-manager --set-enabled crb
 sudo dnf install epel-release
 ```
 
@@ -72,7 +72,7 @@ cd osm2pgsql-1.10.0/
 
 Install dependencies:
 ```
-sudo dnf install cmake make gcc-c++ boost-devel expat-devel zlib-devel bzip2-devel postgresql14-devel proj-devel lua-devel pandoc
+sudo dnf install cmake make gcc-c++ boost-devel expat-devel zlib-devel bzip2-devel postgresql16-devel proj-devel lua-devel pandoc json-devel
 ```
 
 Use CMake to build the Makefiles in a new directory:
