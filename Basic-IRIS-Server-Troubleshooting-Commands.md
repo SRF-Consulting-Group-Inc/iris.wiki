@@ -4,6 +4,18 @@ This covers only the most basic details. For more information, the [IRIS Admin G
 
 All commands on this page assume you can connect to the IRIS server over a [Secure Shell (SSH)](https://en.wikipedia.org/wiki/Secure_Shell) connection with a user account that has administrator (sudo) privileges. If you cannot connect or do not have the appropriate permissions, contact your system administrator.
 
+# User Permissions
+
+Many commands in this guide require root/sudo access to run. Generally it is advised to run these commands with sudo as noted in this guide, but it can be useful at times to enter a root shell to avoid having to enter your password as much. To do this, run:
+
+```
+sudo -i
+```
+
+and enter your password. This will put you in a root shell so you can access all resources without restriction. Be very careful with this, as it can be easy to cause problems with an incorrect command or other error.
+
+To leave the root shell, type `Ctrl + D`.
+
 # IRIS Service
 
 IRIS (and most or all other programs on your server) uses the [systemd](https://systemd.io/) software suite to manage and run services on the system. systemd has many features, but basic service management (performed using the `systemctl` tool) is simple.
