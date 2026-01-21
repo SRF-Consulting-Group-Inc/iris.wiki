@@ -241,13 +241,13 @@ there is most likely a firewall preventing the server from connecting on the por
 
 ## Further Troubleshooting
 
-If the port is open and you are still having issues, you can try connecting with a different program. For NTCIP devices, the `snmpwalk` command will be useful (you may need to install it first with `sudo dnf install net-snmp-utils`). For example,
+If the port is open and you are still having issues, you can try connecting with a different program. For NTCIP devices, the `snmpwalk` command will be useful (you may need to install it first with `sudo dnf install net-snmp-utils`). For example:
 
 ```
 snmpwalk -v1 -c public udp:10.1.2.3:161 1.3.6.1.4.1.1206.4.2.5.2
 ```
 
-will traverse the MIB section specified by the OID provided (in this case ESS data), printing the output to the terminal. You can specify any valid OID in this command. If the device is working and can provide the requested attribute, you should see a response.
+will traverse the MIB section specified by the OID provided (in this case ESS data), printing the output to the terminal. You can specify any valid OID in this command. If the device is working and can provide the requested attribute, you should see a response. Note that you may need to change the SNMP version (e.g., changing `-v1` to `-v2c`) or the community name (e.g., to `-c administrator`) depending on the device configuration.
 
 If you continue having difficulty past this point, you may be able to try a packet capture with the Wireshark command line tool [tshark](https://www.wireshark.org/docs/man-pages/tshark.html).
 
