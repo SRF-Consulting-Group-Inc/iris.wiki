@@ -263,8 +263,6 @@ render_list -n 1 -s /var/run/renderd/renderd.sock -z 0 -Z 7 -m osm -a
 
 will use one thread to render all tiles from zoom level 0 to zoom level 10 in the "osm" named map style defined in renderd.conf. You can add the `-f` parameter to force re-rendering of tiles that already exist. This command can take a while, so it is recommended to use a screen session like in [Loading Data](loading-data) so you can disconnect from the session while it is running.
 
-TODO left off here...
-
 If you want to pre-render tiles in a particular area, you can download another script to do this (assuming it remains available):
 
 ```
@@ -276,7 +274,7 @@ cd render_list_geo.pl
 You can call this script with latitude and longitude parameters. For example, this will generate tiles for zoom level 11 for the area around Lincoln, NE:
 
 ```
-./render_list_geo.pl -n 1 -z 11 -Z 11 -x -96.836396 -X -96.498908 -y 40.690743 -Y 40.941440 -m ajt
+./render_list_geo.pl -n 1 -z 11 -Z 11 -x -96.836396 -X -96.498908 -y 40.690743 -Y 40.941440 -m osm
 ```
 
 # Converting to PNG
@@ -311,7 +309,21 @@ Now you can run meta2tile to create PNG files. For instance, if you used the `aj
 This command will put the PNG tiles on the server so they can be accessed at http://<server_ip>/tiles. If you want to host the tiles on your IRIS server, all you need to do is copy them to that server and place them in your webroot directory (likely also `/var/www/html`). In either case, once the tiles are in place, make sure you set the correct URL for the `map.tile.url` property of your iris-client.properties file.
 
 # A Note About Filesystem Limitations
-PNG tiles require a lot of files, something like 50x the number of files at high zoom levels compared to .meta tiles. Because of this, there is a high likelihood of running out of inodes on a typical filesystem, even if it has plenty of space in bytes. To deal with this, you will either have to reduce the number of zoom levels and/or size of the area you use to generate tiles (or a combination), or use a filesystem that doesn't have this limitation (like btrfs). Choose whatever approach is best for your situation.
+PNG tiles require a lot of files, something like 50x the number of files at high zoom levels compared to .meta tiles. Because of this, there is a high likelihood of running out of inodes on a typical filesystem, even if it has plenty of space in bytes. To deal with this, you will either have to reduce the number of zoom levels and/or size of the area you use to generate tiles (or a combination), or use a filesystem that doesn't have this limitation (like btrfs) or has a higher limit (like XFS). Choose whatever approach is best for your situation.
+
+To check inode usage for a filesystem, use the `df` command, e.g.:
+
+```
+df -i /path/to/mount
+```
+
+To check inode usage for only the files in a directory, use the `du` command, e.g.:
+
+```
+du --inodes /path/to/dir
+```
+
+These two commands can be helpful for determining if the pre-generated tile files can fit in a given space, allowing you to tune the tiles you generate based on your resources.
 
 # Future Steps
 Following these instructions will give you tiles that match the default OSM style. This is probably fine for most cases, but you may want something different. In particular, road operators (i.e. IRIS users) may wish to have the map use MUTCD shield symbols to display highway numbers, rather than the generic format that OSM uses. There is an [open request](https://github.com/gravitystorm/openstreetmap-carto/issues/508) for OpenStreetMap to do this by default, but it seems likely to require customization for some time. [This project](https://github.com/kennykb/osm-shields) is probably a good place to start, and [this page](https://wiki.openstreetmap.org/wiki/Custom_Highway_Shields) may have some useful information too. Note that it is definitely possible to do this, but it hasn't been verified.
